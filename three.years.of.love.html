@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy 3rd Anniversary Queen Dolly 👑 | Infinite our love</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP, Vanilla-Tilt & Canvas Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #020005;
+      --pink-glow: #ff0055;
+      --gold-glow: #ffd700;
+      --royal-purple: #9d4edd;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 20%, #1a0013 0%, #05000a 70%, #000000 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-handwriting { font-family: 'Great Vibes', cursive; }
+    .font-serif-title { font-family: 'Playfair Display', serif; }
+
+    /* Ultra Glassmorphism */
+    .glass-box {
+      background: rgba(18, 1, 15, 0.88);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1.5px solid rgba(255, 215, 0, 0.4);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(255, 0, 85, 0.25), inset 0 0 30px rgba(255, 215, 0, 0.15);
+      border-radius: 2.5rem;
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(35, 2, 23, 0.88) 0%, rgba(12, 1, 10, 0.95) 100%);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 215, 0, 1);
+      box-shadow: 0 25px 50px rgba(255, 0, 85, 0.6), 0 0 40px rgba(255, 215, 0, 0.5);
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    /* Gold Shimmer Text */
+    .dolly-shimmer {
+      background: linear-gradient(90deg, #ffd700, #ff0055, #c77dff, #ffd700);
+      background-size: 300% 300%;
+      animation: shimmerText 3s infinite linear;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Buttons */
+    .btn-godlike {
+      background: linear-gradient(135deg, #ff0055 0%, #9d4edd 50%, #ffd700 100%);
+      background-size: 200% 200%;
+      box-shadow: 0 0 35px rgba(255, 0, 85, 0.7), 0 0 25px rgba(255, 215, 0, 0.4);
+      transition: all 0.4s ease;
+      animation: gradientShift 4s ease infinite;
+      cursor: pointer;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-godlike:active { transform: scale(0.94); }
+
+    .heart-beat { animation: heartbeat 1.2s infinite ease-in-out; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none !important;
+      z-index: 1;
+    }
+
+    /* Floating Badges */
+    .floating-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: rgba(255, 215, 0, 0.95);
+      background: rgba(255, 0, 85, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      backdrop-filter: blur(12px);
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 30px rgba(255, 0, 85, 0.4);
+      animation: floatUp 12s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.8) rotate(-8deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2) rotate(8deg); opacity: 0; }
+    }
+
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 28px;
+      animation: clickHeartAnim 1s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+    @keyframes clickHeartAnim {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -140px) scale(2.5) rotate(40deg); }
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: rgba(255, 0, 85, 0.5);
+      border: 1.5px solid rgba(255, 215, 0, 0.8);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 30px rgba(255, 0, 85, 0.7);
+      cursor: pointer;
+    }
+
+    /* Envelope 3D */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 240px;
+      margin: 20px auto;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2b0017, #610023);
+      border: 2px solid rgba(255, 215, 0, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 45px rgba(255, 0, 85, 0.5);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #a30034, #47001a);
+      border-bottom: 2px solid #ffd700;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 80px; left: 50%;
+      transform: translateX(-50%);
+      width: 62px; height: 62px;
+      background: radial-gradient(circle, #ffd700, #b8860b);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 5px 15px rgba(0,0,0,0.7);
+      z-index: 4;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-card {
+      position: absolute;
+      inset: 10px;
+      background: rgba(10, 0, 7, 0.98);
+      border: 1.5px solid #ffd700;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope-wrapper.open .wax-seal { opacity: 0; pointer-events: none; }
+    .envelope-wrapper.open .letter-card { transform: translateY(-95px) scale(1.05); z-index: 5; }
+
+    /* Polaroid Flip System */
+    .polaroid-card { perspective: 1000px; }
+    .polaroid-inner {
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+    .polaroid-card.flipped .polaroid-inner { transform: rotateY(180deg); }
+    .polaroid-front, .polaroid-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .polaroid-back { transform: rotateY(180deg); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020005; }
+    ::-webkit-scrollbar-thumb { background: #ff0055; border-radius: 10px; }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen relative p-4 sm:p-6" onclick="createClickHeart(event)">
+
+  <!-- Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Floating Badges -->
+  <div id="floating-container"></div>
+
+  <!-- Audio Engine -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-view-625.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Music Button -->
+  <button id="music-toggle" onclick="toggleMusic()" class="music-btn p-4 rounded-full text-white flex items-center justify-center transition-all hover:scale-110">
+    <span id="music-icon" class="text-2xl">🎵</span>
+  </button>
+
+  <!-- Progress Bar -->
+  <div class="fixed top-5 left-1/2 -translate-x-1/2 z-40 flex items-center space-x-2 bg-black/80 backdrop-blur-2xl px-6 py-2.5 rounded-full border border-yellow-500/40 shadow-2xl">
+    <div id="dot-1" class="w-3 h-3 rounded-full bg-pink-500 shadow-[0_0_15px_#ff0055]"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-2" class="w-3 h-3 rounded-full bg-gray-800"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-3" class="w-3 h-3 rounded-full bg-gray-800"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-4" class="w-3 h-3 rounded-full bg-gray-800"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-quiz" class="w-3 h-3 rounded-full bg-gray-800"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-5" class="w-3 h-3 rounded-full bg-gray-800"></div>
+    <div class="w-2 sm:w-3 h-[2px] bg-pink-900"></div>
+    <div id="dot-6" class="w-3 h-3 rounded-full bg-gray-800"></div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-10 w-full max-w-xl my-12">
+
+    <!-- SECRET LOCK SCREEN ENTRANCE -->
+    <div id="secret-lock-screen" data-tilt class="glass-box p-8 sm:p-10 text-center space-y-6 max-w-md mx-auto relative overflow-hidden">
+      <div class="text-6xl animate-bounce">👑</div>
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-cinzel font-bold text-yellow-300">3 Years Of Us... ❤️</h2>
+        <p class="text-xs text-pink-200 italic">"3 Years of Overcoming Distance & Every Storm Together."</p>
+      </div>
+      
+      <div class="space-y-4">
+        <input type="password" id="passcode-input" placeholder="Enter My Queen's Name ('dolly') ❤️" class="w-full px-4 py-4 bg-black/70 rounded-2xl border border-pink-500/50 text-center text-white placeholder-pink-300/40 focus:outline-none focus:border-yellow-400 transition-all text-sm shadow-inner">
+        <button onclick="unlockPasscode()" class="btn-godlike w-full py-4 rounded-2xl font-bold text-xs uppercase tracking-widest text-white shadow-xl">
+          Unlock Our 3rd Anniversary Realm ✨
+        </button>
+        <p id="error-msg" class="text-red-400 text-xs hidden">Type 'dolly' my love... 🌹</p>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1: WELCOME SCREEN -->
+    <section id="scene-1" class="hidden flex-col items-center text-center space-y-8 opacity-0">
+      <div data-tilt class="glass-box p-8 sm:p-12 text-center space-y-6 w-full relative">
+        <div class="inline-block px-5 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 via-pink-500/30 to-purple-500/20 border border-yellow-400/50 shadow-lg">
+          <span class="text-[11px] font-cinzel tracking-widest text-yellow-300 font-bold uppercase">🎉 TODAY WE COMPLETED 3 YEARS 🎉</span>
+        </div>
+
+        <div class="text-7xl animate-pulse">✨🌹✨</div>
+        <span class="text-[11px] font-cinzel tracking-[0.4em] dolly-shimmer font-extrabold uppercase block">MY FAVORITE PERSON IN THIS WHOLE WORLD</span>
+        
+        <h1 class="text-3xl sm:text-5xl font-cinzel font-extrabold text-white leading-tight drop-shadow-2xl">
+          Happy 3rd Anniversary, <br><span class="dolly-shimmer">My Dearest Dolly ❤️</span>
+        </h1>
+        
+        <blockquote class="text-xs sm:text-sm text-pink-100/90 max-w-md mx-auto leading-relaxed font-light italic border-l-2 border-yellow-400/60 pl-3 text-left">
+          "Through all the distance, and even with the family problems going on right now, you are still my favorite person in this whole world. These 3 years with you have been the most beautiful part of my life. ♡"
+        </blockquote>
+
+        <div class="pt-4">
+          <button onclick="transitionScene(1, 2)" class="btn-godlike px-10 py-4 rounded-full text-white font-bold text-xs sm:text-sm tracking-widest uppercase flex items-center justify-center space-x-3 mx-auto shadow-2xl">
+            <span>Read My Heart's Feelings</span>
+            <span>✨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: EMOTIONAL REASONS -->
+    <section id="scene-2" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div class="space-y-2">
+        <span class="text-[10px] font-cinzel tracking-[0.4em] text-pink-400 font-bold uppercase">CHAPTER II • WHY YOU ARE MY ENTIRE WORLD</span>
+        <h2 class="text-2xl sm:text-4xl font-cinzel font-bold text-white">Why I Will Always Love You 💖</h2>
+        <p class="text-xs text-pink-300 font-light max-w-md italic">"I am so proud that we never gave up on each other."</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full pt-2">
+        <div data-tilt class="glass-card p-5 rounded-2xl text-left space-y-2">
+          <div class="text-3xl">🤝</div>
+          <h3 class="text-sm font-semibold text-yellow-300 font-cinzel">We Never Gave Up</h3>
+          <p class="text-xs text-pink-100 font-light leading-relaxed">No matter how hard life got, we held hands tighter. I’m so proud of our strength and love.</p>
+        </div>
+
+        <div data-tilt class="glass-card p-5 rounded-2xl text-left space-y-2">
+          <div class="text-3xl">🕊️</div>
+          <h3 class="text-sm font-semibold text-yellow-300 font-cinzel">My Forever Sanctuary</h3>
+          <p class="text-xs text-pink-100 font-light leading-relaxed">Even across distance and family worries, Dolly, your love is the only peace my heart seeks.</p>
+        </div>
+
+        <div data-tilt class="glass-card p-5 rounded-2xl text-left space-y-2">
+          <div class="text-3xl">💖</div>
+          <h3 class="text-sm font-semibold text-yellow-300 font-cinzel">I'm Not Going Anywhere</h3>
+          <p class="text-xs text-pink-100 font-light leading-relaxed">I want you to know, I am here for you forever. My heart isn’t going anywhere, Dolly.</p>
+        </div>
+
+        <div data-tilt class="glass-card p-5 rounded-2xl text-left space-y-2">
+          <div class="text-3xl">🌹</div>
+          <h3 class="text-sm font-semibold text-yellow-300 font-cinzel">Forever & Beyond</h3>
+          <p class="text-xs text-pink-100 font-light leading-relaxed">3 beautiful years completed, and a promise that I will love you more with every single breathing second.</p>
+        </div>
+      </div>
+
+      <button onclick="transitionScene(2, 3)" class="btn-godlike px-9 py-3.5 rounded-full text-white font-semibold text-xs sm:text-sm flex items-center space-x-2 mt-4">
+        <span>Open Dolly's Heart Keepsakes</span>
+        <span>✨</span>
+      </button>
+    </section>
+
+    <!-- CHAPTER 3: SURPRISES -->
+    <section id="scene-3" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div class="space-y-2">
+        <span class="text-[10px] font-cinzel tracking-[0.4em] text-pink-400 font-bold uppercase">CHAPTER III • SOULFUL MESSAGES FOR DOLLY</span>
+        <h2 class="text-2xl sm:text-4xl font-cinzel font-bold text-white">5 Promises Written In Stars 🎁</h2>
+        <p class="text-xs text-pink-300 font-light">Unwrap each gift box to read the deepest emotions of my heart.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 w-full pt-2">
+        <div data-tilt onclick="openSurpriseModal(1)" class="glass-card p-4 rounded-2xl flex flex-col items-center text-center space-y-2">
+          <div class="text-4xl">💌</div>
+          <div>
+            <h3 class="text-xs font-semibold text-white font-cinzel">My Unspoken Words</h3>
+            <p class="text-[10px] text-pink-300">I Love You So Much</p>
+          </div>
+          <span id="badge-1" class="text-[9px] bg-pink-500/30 text-pink-300 px-2.5 py-1 rounded-full border border-pink-400/30">Read Note ⚡</span>
+        </div>
+
+        <div data-tilt onclick="openSurpriseModal(2)" class="glass-card p-4 rounded-2xl flex flex-col items-center text-center space-y-2">
+          <div class="text-4xl">🏮</div>
+          <div>
+            <h3 class="text-xs font-semibold text-white font-cinzel">No Goodbye Promise</h3>
+            <p class="text-[10px] text-pink-300">I Will Never Say Goodbye...</p>
+          </div>
+          <span id="badge-2" class="text-[9px] bg-pink-500/30 text-pink-300 px-2.5 py-1 rounded-full border border-pink-400/30">Feel This Glow 🌹</span>
+        </div>
+
+        <div data-tilt onclick="openSurpriseModal(3)" class="glass-card p-4 rounded-2xl flex flex-col items-center text-center space-y-2">
+          <div class="text-4xl">👑</div>
+          <div>
+            <h3 class="text-xs font-semibold text-white font-cinzel">Favorite Person</h3>
+            <p class="text-[10px] text-pink-300">In This Whole World</p>
+          </div>
+          <span id="badge-3" class="text-[9px] bg-pink-500/30 text-pink-300 px-2.5 py-1 rounded-full border border-pink-400/30">Open Heart ✨</span>
+        </div>
+
+        <div data-tilt onclick="openSurpriseModal(4)" class="glass-card p-4 rounded-2xl flex flex-col items-center text-center space-y-2">
+          <div class="text-4xl">🌌</div>
+          <div>
+            <h3 class="text-xs font-semibold text-white font-cinzel">Worry-Free Future</h3>
+            <p class="text-[10px] text-pink-300">Our Dream Day Soon</p>
+          </div>
+          <span id="badge-4" class="text-[9px] bg-pink-500/30 text-pink-300 px-2.5 py-1 rounded-full border border-pink-400/30">Reveal Wish ✨</span>
+        </div>
+
+        <div data-tilt onclick="openSurpriseModal(5)" class="glass-card p-4 rounded-2xl flex flex-col items-center text-center space-y-2 col-span-2 sm:col-span-1">
+          <div class="text-4xl">📜</div>
+          <div>
+            <h3 class="text-xs font-semibold text-white font-cinzel">Eternal VIP Vow</h3>
+            <p class="text-[10px] text-pink-300">Dolly's Forever Right</p>
+          </div>
+          <span id="badge-5" class="text-[9px] bg-pink-500/30 text-pink-300 px-2.5 py-1 rounded-full border border-pink-400/30">Claim Promise 🎫</span>
+        </div>
+      </div>
+
+      <div id="next-to-4-btn" class="hidden opacity-0 pt-4">
+        <button onclick="transitionScene(3, 4)" class="btn-godlike px-9 py-3.5 rounded-full text-white font-semibold text-xs sm:text-sm flex items-center space-x-2">
+          <span>Walk Through Our 3 Years Journey</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: TIME CAPSULE WITH EMOTIONAL CARDS -->
+    <section id="scene-4" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div class="space-y-2">
+        <span class="text-[10px] font-cinzel tracking-[0.4em] text-pink-400 font-bold uppercase">CHAPTER IV • OUR 3 YEARS OF TOGETHERNESS</span>
+        <h2 class="text-2xl sm:text-4xl font-cinzel font-bold text-white">3 Years Completed ⌛</h2>
+        <p class="text-xs text-pink-300 font-light">Tap each card to unveil how we stood strong through everything...</p>
+      </div>
+
+      <!-- LIVE LOVE CLOCK -->
+      <div data-tilt class="glass-box p-4 rounded-2xl w-full border border-yellow-400/50 text-center space-y-1">
+        <p class="text-[10px] font-cinzel text-yellow-300 uppercase tracking-widest">Dolly & Rex 3rd Anniversary Time-Lock ⏳</p>
+        <div id="live-love-counter" class="text-base sm:text-xl font-bold font-cinzel dolly-shimmer">
+          3 Years Together : 11 Hours : 59 Mins : 00 Secs
+        </div>
+      </div>
+
+      <div class="space-y-4 w-full">
+        <!-- Card 1 -->
+        <div onclick="flipCard(this)" class="polaroid-card cursor-pointer w-full">
+          <div class="polaroid-inner relative w-full h-32 rounded-2xl glass-box p-4 flex items-center justify-between">
+            <div class="polaroid-front flex items-center space-x-4 w-full">
+              <span class="text-4xl">🗓️</span>
+              <div class="text-left">
+                <h4 class="text-xs font-bold text-yellow-300 font-cinzel">Year 1 • Beautiful Beginnings</h4>
+                <p class="text-[11px] text-pink-200/80 font-light mt-1">Tap to see how my world changed with Dolly...</p>
+              </div>
+            </div>
+            <div class="polaroid-back absolute inset-0 glass-box rounded-2xl p-4 flex items-center justify-center text-center">
+              <p class="text-xs text-pink-100 font-light">The year my life became beautiful. From day one, Dolly, you brought light into my soul. ♡</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div onclick="flipCard(this)" class="polaroid-card cursor-pointer w-full">
+          <div class="polaroid-inner relative w-full h-32 rounded-2xl glass-box p-4 flex items-center justify-between">
+            <div class="polaroid-front flex items-center space-x-4 w-full">
+              <span class="text-4xl">🌧️</span>
+              <div class="text-left">
+                <h4 class="text-xs font-bold text-yellow-300 font-cinzel">Year 2 • Standing Strong Through Storms</h4>
+                <p class="text-[11px] text-pink-200/80 font-light mt-1">Tap to read our unshakeable bond...</p>
+              </div>
+            </div>
+            <div class="polaroid-back absolute inset-0 glass-box rounded-2xl p-4 flex items-center justify-center text-center">
+              <p class="text-xs text-pink-100 font-light">Even through distance and family problems, we proved that true love never steps back. I'm so proud of us. ❤️</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div onclick="flipCard(this)" class="polaroid-card cursor-pointer w-full">
+          <div class="polaroid-inner relative w-full h-32 rounded-2xl glass-box p-4 flex items-center justify-between">
+            <div class="polaroid-front flex items-center space-x-4 w-full">
+              <span class="text-4xl">👑</span>
+              <div class="text-left">
+                <h4 class="text-xs font-bold text-yellow-300 font-cinzel">Year 3 • Never Saying Goodbye</h4>
+                <p class="text-[11px] text-pink-200/80 font-light mt-1">Tap for my eternal promise to Dolly...</p>
+              </div>
+            </div>
+            <div class="polaroid-back absolute inset-0 glass-box rounded-2xl p-4 flex items-center justify-center text-center">
+              <p class="text-xs text-pink-100 font-light font-serif-title">"I know I said goodbye in anger... But the truth is, I don't think I could ever truly say goodbye to you.." 🌹</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="transitionScene(4, 'quiz')" class="btn-godlike px-9 py-3.5 rounded-full text-white font-semibold text-xs sm:text-sm flex items-center space-x-2">
+        <span>Take Dolly's Heart Quiz</span>
+        <span>🎯</span>
+      </button>
+    </section>
+
+    <!-- MEMORY QUIZ -->
+    <section id="scene-quiz" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div class="space-y-2">
+        <span class="text-[10px] font-cinzel tracking-[0.4em] text-pink-400 font-bold uppercase">DOLLY'S HEART QUIZ 🎯</span>
+        <h2 class="text-2xl sm:text-3xl font-cinzel font-bold text-white">How Deep Is Our Connection? 💖</h2>
+        <p class="text-xs text-pink-300 font-light">Answer these heart-felt questions to unlock our grand letter!</p>
+      </div>
+
+      <!-- Question 1 -->
+      <div id="quiz-q1" class="glass-box p-6 rounded-3xl space-y-4 w-full">
+        <p class="text-xs font-bold text-yellow-300 font-cinzel">Q1: Who is Rex's absolute favorite person in this whole world?</p>
+        <div class="space-y-2">
+          <button onclick="answerQuiz(1, false, this)" class="w-full py-3 bg-white/5 border border-pink-500/30 rounded-xl text-xs text-pink-100 hover:bg-pink-500/20 transition-all">A) Anyone else 😜</button>
+          <button onclick="answerQuiz(1, true, this)" class="w-full py-3 bg-white/5 border border-pink-500/30 rounded-xl text-xs text-pink-100 hover:bg-pink-500/20 transition-all">B) Allah's Best Gift (Dolly🤍) 👑 (Always & Forever!)</button>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div id="quiz-q2" class="glass-box p-6 rounded-3xl space-y-4 w-full hidden">
+        <p class="text-xs font-bold text-yellow-300 font-cinzel">Q2: What will Rex do even if distance or tough times try to pull us apart?</p>
+        <div class="space-y-2">
+          <button onclick="answerQuiz(2, false, this)" class="w-full py-3 bg-white/5 border border-pink-500/30 rounded-xl text-xs text-pink-100 hover:bg-pink-500/20 transition-all">A) Give Up ❌</button>
+          <button onclick="answerQuiz(2, true, this)" class="w-full py-3 bg-white/5 border border-pink-500/30 rounded-xl text-xs text-pink-100 hover:bg-pink-500/20 transition-all">B) Never say goodbye & hold Dolly tight forever ❤️</button>
+        </div>
+      </div>
+
+      <div id="quiz-success-btn" class="hidden pt-2">
+        <button onclick="transitionScene('quiz', 5)" class="btn-godlike px-9 py-3.5 rounded-full text-white font-semibold text-xs sm:text-sm flex items-center space-x-2">
+          <span>Unseal Dolly's Anniversary Letter</span>
+          <span>🪄</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: ENVELOPE & PROPOSAL -->
+    <section id="scene-5" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div class="space-y-2">
+        <span class="text-[10px] font-cinzel tracking-[0.4em] text-pink-400 font-bold uppercase">CHAPTER V • THE ETERNAL ANNIVERSARY VOW</span>
+        <p id="envelope-hint-text" class="text-xs text-yellow-300 font-semibold animate-pulse">Tap the Wax Seal to Open Dolly's Secret Letter ✨</p>
+      </div>
+
+      <div id="envelope-box" onclick="openGoldenEnvelope()" class="envelope-wrapper">
+        <div class="envelope-base"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">
+          <span class="text-xl text-red-900 font-bold">💖</span>
+        </div>
+        
+        <div class="letter-card">
+          <p class="text-xs text-pink-300 font-cinzel uppercase tracking-widest mb-1">Happy 3rd Anniversary</p>
+          <p class="text-base sm:text-lg font-cinzel font-extrabold text-yellow-300">Will you promise to never leave my side, Dolly? 🌹</p>
+          <p class="text-[11px] text-pink-100 font-light mt-2 italic">"I'm here, and I'm not going anywhere."</p>
+        </div>
+      </div>
+
+      <div id="proposal-actions" class="glass-box p-6 rounded-3xl space-y-5 w-full relative opacity-0 hidden">
+        <p class="text-xs text-pink-100 leading-relaxed font-light italic">
+          "Can't wait for the day when we can celebrate without any worries. Dolly, will you stay by my side through every up and down forever?"
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[60px]">
+          <button onclick="acceptProposal()" class="btn-godlike px-9 py-3.5 rounded-full text-white font-bold text-xs sm:text-sm shadow-2xl flex items-center space-x-2">
+            <span class="heart-beat">❤️</span>
+            <span>YES, FOREVER & ALWAYS!</span>
+            <span class="heart-beat">✨</span>
+          </button>
+
+          <button id="no-btn" onmouseover="dodgeNoButton()" onclick="dodgeNoButton()" ontouchstart="dodgeNoButton()" class="px-7 py-3 bg-white/10 rounded-full text-xs text-gray-300 border border-white/20 relative transition-all duration-200">
+            No 😜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: GRAND FINALE FOR DOLLY -->
+    <section id="scene-6" class="hidden flex-col items-center text-center space-y-6 opacity-0">
+      <div data-tilt class="glass-box p-8 sm:p-12 rounded-3xl space-y-6 w-full relative overflow-hidden">
+        <div class="text-7xl animate-bounce">🤲🌸</div>
+        
+        <div class="inline-block px-5 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 via-pink-500/30 to-purple-500/20 border border-yellow-400/50 shadow-lg">
+          <span class="text-[11px] font-cinzel tracking-widest text-yellow-300 font-bold uppercase">🎉 TODAY WE COMPLETED 3 YEARS 🎉</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-cinzel font-bold text-white leading-relaxed">
+          Happy 3rd Anniversary To Us, <br><span class="dolly-shimmer">My Love Dolly! ❤️</span>
+        </h2>
+        
+        <div class="text-xs sm:text-sm text-pink-100/90 leading-relaxed font-light max-w-md mx-auto space-y-3 text-center border-t border-b border-pink-500/30 py-4">
+          <p>
+            "I am so proud that we never gave up on each other. I love you so much I just can't explain it in words."
+          </p>
+          <p class="text-yellow-300 font-semibold">
+            "I want you to know I'm here, and I'm not going anywhere."
+          </p>
+          <p class="italic text-pink-200">
+            "No matter what happens, I will never say goodbye again. ❤️"
+          </p>
+          <p class="text-yellow-400 font-cinzel font-bold pt-1">
+            "Can't wait for the day when we can celebrate without any worries." 💖
+          </p>
+        </div>
+
+        <div class="pt-4 flex flex-col items-center justify-center space-y-1">
+          <p class="text-[10px] uppercase tracking-[0.4em] text-pink-400 font-cinzel">Forever Yours,</p>
+          <p class="text-4xl sm:text-5xl font-handwriting text-yellow-300 pt-1">Rex 🤍</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL WITH TYPING ANIMATION (FIXED SPACING & WRAPPING) -->
+  <div id="gift-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-2xl flex items-center justify-center p-5 opacity-0">
+    <div id="modal-card" class="glass-box max-w-md w-full p-8 rounded-3xl text-center space-y-5 transform scale-75 transition-all">
+      <div id="modal-emoji" class="text-6xl animate-bounce">🎁</div>
+      <h3 id="modal-heading" class="text-xl font-cinzel font-bold text-yellow-300"></h3>
+      <p id="modal-body" class="text-xs sm:text-sm text-pink-100 leading-relaxed min-h-[100px] font-light italic whitespace-pre-wrap text-center px-2"></p>
+      
+      <button onclick="closeSurpriseModal()" class="btn-godlike px-8 py-3 rounded-full text-xs text-white font-semibold tracking-wide uppercase">
+        Keep In My Heart 💖
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* Initialize Vanilla Tilt 3D */
+    VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+      max: 15, speed: 400, glare: true, "max-glare": 0.25,
+    });
+
+    /* Web Audio Synthesizer (Instant SFX Engine) */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSynthesizedSound(type) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+      } else if (type === 'unlock') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+        osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.6);
+      } else if (type === 'pop') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(450, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.15);
+      }
+    }
+
+    /* Dynamic Floating Text Badges */
+    const floatingPhrases = [
+      "Favorite Person 👑",
+      "I Love You So Much 🌹",
+      "Happy 3rd Anniversary ❤️",
+      "Never Say Goodbye 💖",
+      "3 Beautiful Years 🤍",
+      "I'm Not Going Anywhere ✨",
+      "Always Dolly & Rex 💑",
+      "Overcoming Every Storm ⛈️💖"
+    ];
+
+    function createFloatingBadges() {
+      const container = document.getElementById('floating-container');
+      const badgeCount = 14;
+
+      for (let i = 0; i < badgeCount; i++) {
+        const badge = document.createElement('div');
+        badge.className = 'floating-badge';
+        badge.innerText = floatingPhrases[i % floatingPhrases.length];
+        
+        badge.style.left = `${Math.random() * 85 + 5}%`;
+        badge.style.animationDelay = `${Math.random() * 10}s`;
+        badge.style.animationDuration = `${11 + Math.random() * 6}s`;
+
+        container.appendChild(badge);
+      }
+    }
+    createFloatingBadges();
+
+    /* Interactive Tap FX */
+    function createClickHeart(e) {
+      if (e.target.closest('button') || e.target.closest('.glass-card') || e.target.closest('input')) return;
+      playSynthesizedSound('click');
+      const heart = document.createElement('div');
+      heart.className = 'click-heart';
+      const emojis = ['💖', '✨', '🌹', '👑', '🤍', '🥺', '💜'];
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    /* Live Love Counter Engine */
+    let totalSeconds = (11 * 3600) + (59 * 60);
+    function updateLoveClock() {
+      totalSeconds++;
+      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      const clockElem = document.getElementById('live-love-counter');
+      if (clockElem) {
+        clockElem.innerText = `3 Years Together : ${hrs} Hours : ${mins} Mins : ${secs} Secs`;
+      }
+    }
+    setInterval(updateLoveClock, 1000);
+
+    /* Canvas Cosmic Particle System */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.7 + 0.2;
+        this.color = Math.random() > 0.5 ? '#ffd700' : '#ff0055';
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* Navigation & Scene Transitions */
+    function updateProgressDots(step) {
+      const dots = ['dot-1', 'dot-2', 'dot-3', 'dot-4', 'dot-quiz', 'dot-5', 'dot-6'];
+      dots.forEach((id, index) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (index <= step) {
+          el.className = "w-3 h-3 rounded-full bg-pink-500 shadow-[0_0_15px_#ff0055]";
+        } else {
+          el.className = "w-3 h-3 rounded-full bg-gray-800";
+        }
+      });
+    }
+
+    function unlockPasscode() {
+      const input = document.getElementById('passcode-input').value.trim().toLowerCase();
+      const lockScreen = document.getElementById('secret-lock-screen');
+      const scene1 = document.getElementById('scene-1');
+      const errorMsg = document.getElementById('error-msg');
+
+      if (input === 'dolly') {
+        playSynthesizedSound('unlock');
+        errorMsg.classList.add('hidden');
+        gsap.to(lockScreen, { opacity: 0, scale: 0.8, duration: 0.6, onComplete: () => {
+          lockScreen.classList.add('hidden');
+          scene1.classList.remove('hidden');
+          scene1.classList.add('flex');
+          gsap.to(scene1, { opacity: 1, scale: 1, duration: 0.8 });
+          updateProgressDots(0);
+        }});
+      } else {
+        errorMsg.classList.remove('hidden');
+        gsap.fromTo(lockScreen, { x: -10 }, { x: 10, duration: 0.08, repeat: 5, yoyo: true });
+      }
+    }
+
+    function transitionScene(current, next) {
+      playSynthesizedSound('click');
+      const currentEl = document.getElementById(`scene-${current}`);
+      const nextEl = document.getElementById(`scene-${next}`);
+
+      const stepMap = { 1: 0, 2: 1, 3: 2, 4: 3, 'quiz': 4, 5: 5, 6: 6 };
+      updateProgressDots(stepMap[next]);
+
+      gsap.to(currentEl, { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
+        currentEl.classList.add('hidden');
+        currentEl.classList.remove('flex');
+
+        nextEl.classList.remove('hidden');
+        nextEl.classList.add('flex');
+        gsap.fromTo(nextEl, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 });
+      }});
+    }
+
+    /* Chapter 3 Treasures - FIXED WITH PROPER SPACING & MULTI-LINE BREAKS */
+    const treasures = {
+      1: { 
+        emoji: "💌", 
+        title: "My Unspoken Words", 
+        text: "I love you so much Dolly,\nI just can't explain it in words.\n\nThese 3 years with you have been\nthe most beautiful part of my life. ♡" 
+      },
+      2: { 
+        emoji: "🏮", 
+        title: "No Goodbye. Promise", 
+        text: "I have said good bye in anger...\nBut my heart could never say goodbye to you..\n\nBecause I will always love you Dolly,\nthrough every dark night & bright sunrise. 🌹" 
+      },
+      3: { 
+        emoji: "👑", 
+        title: "Favorite Person", 
+        text: "Through all the distance,\nand even with the family problems going on right now...\n\nYou are still my favorite person in this whole world. ✨" 
+      },
+      4: { 
+        emoji: "🌌", 
+        title: "Worry-Free Future", 
+        text: "Can't wait for the day when we can celebrate our love together without any worries.\n\nIn Sha Allah, that day is coming very soon. 💖" 
+      },
+      5: { 
+        emoji: "📜", 
+        title: "Eternal VIP Vow", 
+        text: "I want you to know I'm here,\nand I'm not going anywhere.\n\nMy heart belongs exclusively to Dolly forever. 🎫" 
+      }
+    };
+
+    let openedTreasures = new Set();
+    let isTyping = false;
+    let typingTimer = null;
+
+    function openSurpriseModal(id) {
+      if (isTyping) return;
+      playSynthesizedSound('unlock');
+      openedTreasures.add(id);
+      
+      const badge = document.getElementById(`badge-${id}`);
+      if (badge) {
+        badge.innerText = "Unlocked ✨";
+        badge.className = "text-[9px] bg-yellow-500/30 text-yellow-300 px-2.5 py-1 rounded-full border border-yellow-400/50";
+      }
+
+      if (openedTreasures.size >= 5) {
+        const nextBtn = document.getElementById('next-to-4-btn');
+        nextBtn.classList.remove('hidden');
+        gsap.to(nextBtn, { opacity: 1, duration: 0.6, delay: 0.3 });
+      }
+
+      const modal = document.getElementById('gift-modal');
+      const card = document.getElementById('modal-card');
+      const emoji = document.getElementById('modal-emoji');
+      const heading = document.getElementById('modal-heading');
+      const body = document.getElementById('modal-body');
+
+      const data = treasures[id];
+      emoji.innerText = data.emoji;
+      heading.innerText = data.title;
+      body.textContent = "";
+
+      modal.classList.remove('hidden');
+      gsap.to(modal, { opacity: 1, duration: 0.4 });
+      gsap.to(card, { scale: 1, duration: 0.5, ease: "back.out(1.7)" });
+
+      isTyping = true;
+      let charIndex = 0;
+      
+      if (typingTimer) clearInterval(typingTimer);
+      
+      typingTimer = setInterval(() => {
+        if (charIndex < data.text.length) {
+          body.textContent += data.text.charAt(charIndex);
+          charIndex++;
+        } else {
+          clearInterval(typingTimer);
+          isTyping = false;
+        }
+      }, 25);
+    }
+
+    function closeSurpriseModal() {
+      if (typingTimer) clearInterval(typingTimer);
+      isTyping = false;
+      playSynthesizedSound('click');
+      const modal = document.getElementById('gift-modal');
+      const card = document.getElementById('modal-card');
+      gsap.to(card, { scale: 0.75, duration: 0.3 });
+      gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => {
+        modal.classList.add('hidden');
+      }});
+    }
+
+    /* Flip Polaroid Cards */
+    function flipCard(cardElem) {
+      playSynthesizedSound('pop');
+      cardElem.classList.toggle('flipped');
+    }
+
+    /* Quiz Logic */
+    function answerQuiz(questionNum, isCorrect, btnElem) {
+      if (isCorrect) {
+        playSynthesizedSound('unlock');
+        btnElem.className = "w-full py-3 bg-green-500/30 border border-green-400/80 rounded-xl text-xs text-green-200 font-bold shadow-[0_0_20px_rgba(74,222,128,0.5)] transition-all";
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+
+        setTimeout(() => {
+          if (questionNum === 1) {
+            gsap.to('#quiz-q1', { opacity: 0, height: 0, margin: 0, duration: 0.5, onComplete: () => {
+              document.getElementById('quiz-q1').classList.add('hidden');
+              const q2 = document.getElementById('quiz-q2');
+              q2.classList.remove('hidden');
+              gsap.fromTo(q2, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+            }});
+          } else if (questionNum === 2) {
+            gsap.to('#quiz-q2', { opacity: 0, height: 0, margin: 0, duration: 0.5, onComplete: () => {
+              document.getElementById('quiz-q2').classList.add('hidden');
+              const successBtn = document.getElementById('quiz-success-btn');
+              successBtn.classList.remove('hidden');
+              gsap.fromTo(successBtn, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" });
+            }});
+          }
+        }, 600);
+      } else {
+        playSynthesizedSound('click');
+        btnElem.className = "w-full py-3 bg-red-500/30 border border-red-400/80 rounded-xl text-xs text-red-200 font-bold transition-all";
+        gsap.fromTo(btnElem, { x: -8 }, { x: 8, duration: 0.08, repeat: 3, yoyo: true });
+      }
+    }
+
+    /* Envelope & Proposal Logic */
+    let envelopeOpened = false;
+    function openGoldenEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      playSynthesizedSound('pop');
+      
+      const envelope = document.getElementById('envelope-box');
+      envelope.classList.add('open');
+      document.getElementById('envelope-hint-text').classList.add('hidden');
+
+      confetti({ particleCount: 80, spread: 80, origin: { y: 0.5 } });
+
+      const proposalActions = document.getElementById('proposal-actions');
+      proposalActions.classList.remove('hidden');
+      gsap.to(proposalActions, { opacity: 1, y: 0, duration: 0.8, delay: 0.6 });
+    }
+
+    function dodgeNoButton() {
+      playSynthesizedSound('pop');
+      const btn = document.getElementById('no-btn');
+      const randomX = (Math.random() - 0.5) * 220;
+      const randomY = (Math.random() - 0.5) * 120;
+      gsap.to(btn, { x: randomX, y: randomY, duration: 0.25, ease: "power2.out" });
+    }
+
+    function acceptProposal() {
+      playSynthesizedSound('unlock');
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: ['#ffd700', '#ff0055', '#ffffff']
+      });
+
+      transitionScene(5, 6);
+    }
+
+    /* Audio Toggle */
+    let isPlaying = false;
+    function toggleMusic() {
+      const audio = document.getElementById('bg-music');
+      const icon = document.getElementById('music-icon');
+      if (isPlaying) {
+        audio.pause();
+        icon.innerText = '🎵';
+      } else {
+        audio.play().catch(() => {});
+        icon.innerText = '🎶';
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>
